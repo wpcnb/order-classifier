@@ -3,61 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17394a">
-  <title>仕途·汉东｜重制版</title>
-  <link rel="stylesheet" href="./play.css?v=rebuild-1">
-  <script type="module" src="./play.mjs?v=rebuild-1"></script>
+  <meta name="theme-color" content="#182f32">
+  <title>仕途·汉东｜干部生涯</title>
+  <link rel="stylesheet" href="./play.css?v=career-1">
+  <script type="module" src="./play.mjs?v=career-1"></script>
 </head>
 <body>
-  <header class="site-top">
-    <div class="wrap mast">
-      <span>仕途 · 汉东</span>
+  <header class="masthead">
+    <div class="wrap">
+      <strong>仕途 · 汉东</strong>
       <a href="../">返回主站</a>
     </div>
   </header>
   <main class="wrap">
-    <section class="sheet intro" id="intro" aria-labelledby="intro-title">
-      <p class="place">汉东省 · 宁川市</p>
-      <h1 id="intro-title">如果你当一年市委书记</h1>
-      <p class="lede">你接手一座城市。每个月会遇到一件事，选一个做法，就会看到民生、就业和预算的变化。</p>
-      <p>一年共 12 次决策。年底会结算成绩，核查你经手的项目。</p>
-      <button class="primary" type="button" id="start">开始上任</button>
+    <section id="intro" class="sheet intro" aria-labelledby="intro-title">
+      <p class="eyebrow">汉东省 · 干部生涯</p>
+      <h1 id="intro-title">从副县长开始</h1>
+      <p>你将到翠溪县任职。每季度处理一件工作，年底决定你的下一步。可以升迁、降职，也可以向其他县市申请同级调任。</p>
+      <button class="primary" type="button" id="start">就任翠溪县副县长</button>
     </section>
-
-    <section id="game" aria-label="宁川市任期" hidden>
-      <div class="office">
-        <p class="place" id="month"></p>
-        <button class="quiet" type="button" id="restart">重新上任</button>
-      </div>
-      <dl class="scores" aria-label="城市现况与年底目标">
-        <div><dt>民生</dt><dd id="life"></dd><small>年底至少 70</small></div>
-        <div><dt>就业</dt><dd id="jobs"></dd><small>年底至少 25</small></div>
-        <div><dt>可用预算</dt><dd id="budget"></dd><small>年底至少剩 12 点</small></div>
-      </dl>
-      <p id="receipt" class="receipt" role="status"></p>
-      <section class="sheet" id="decision">
-        <h1 id="question" tabindex="-1"></h1>
-        <p id="brief" class="lede"></p>
-        <p class="instruction">选一个做法，立即结算这个月。</p>
-        <div class="choices" id="choices"></div>
-      </section>
-      <section class="sheet" id="result" hidden>
-        <p class="place">年度考核</p>
-        <h1 id="verdict" tabindex="-1"></h1>
-        <ul class="checks" id="checks"></ul>
-        <div id="findings" hidden>
-          <h2>项目核查结果</h2>
-          <ul id="finding-list"></ul>
+    <section id="career" aria-label="我的生涯" hidden>
+      <section class="sheet post" aria-labelledby="position">
+        <div class="post-line">
+          <p id="phase" class="eyebrow"></p>
+          <div class="post-actions">
+            <a href="#destination" id="transfer-link">申请调任</a>
+            <button type="button" class="quiet" id="reset">重新开档</button>
+          </div>
         </div>
+        <h1 id="position"></h1>
+        <p id="duty"></p>
+        <p id="career-line" class="career-line"></p>
       </section>
-      <details class="sheet ledger" id="ledger" hidden>
-        <summary>查看历月决策</summary>
-        <ol id="past"></ol>
-      </details>
-      <p class="save-status" id="save-status"></p>
+
+      <div class="layout">
+        <section class="sheet" id="desk">
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="brief"></p>
+          <p id="recent" class="receipt" role="status" hidden></p>
+          <div id="choices" class="choices" aria-label="本季度做法"></div>
+        </section>
+        <section class="sheet notice" id="notice" aria-labelledby="decision-title" hidden>
+          <p class="eyebrow">年度任免决定</p>
+          <h2 id="decision-title" tabindex="-1"></h2>
+          <p id="movement" class="movement"></p>
+          <p id="reason"></p>
+          <button type="button" class="primary" id="continue">到岗，开始下一年</button>
+        </section>
+        <aside class="sheet review" aria-label="年度考核与调任">
+          <h2>年度考核</h2>
+          <dl class="metrics">
+            <div><dt>本年实绩</dt><dd id="merit"></dd></div>
+            <div><dt>可用预算</dt><dd id="budget"></dd></div>
+            <div><dt>待核查项</dt><dd id="risk"></dd></div>
+          </dl>
+          <p id="promotion" class="review-line"></p>
+          <p class="review-line muted">实绩 5 分及以下，或核查确认违规，进入问责。</p>
+          <form id="transfer">
+            <label for="destination">申请同级调任</label>
+            <select id="destination"></select>
+            <button type="submit" class="quiet" id="apply">提交申请</button>
+            <p id="transfer-status" class="muted" role="status"></p>
+            <p class="muted">年末先处理问责，再办理调任申请，最后评估升迁。</p>
+          </form>
+        </aside>
+      </div>
+
+      <section class="sheet record" aria-labelledby="record-title">
+        <h2 id="record-title">任职履历</h2>
+        <ol id="history"></ol>
+      </section>
+      <p id="save-status" class="footnote"></p>
     </section>
-    <p class="footnote">宁川市及所有情节均为虚构。分数和预算点仅用于游戏。</p>
-    <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
+    <p class="footnote">地区、职务顺序与考核规则均为游戏设定。每局最多 12 个任职年。</p>
+    <noscript><p>请启用 JavaScript 运行游戏。</p></noscript>
   </main>
 </body>
 </html>
