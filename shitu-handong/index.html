@@ -1,82 +1,102 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#182f32">
-  <title>仕途·汉东｜干部生涯</title>
-  <link rel="stylesheet" href="./play.css?v=career-1">
-  <script type="module" src="./play.mjs?v=career-1"></script>
-</head>
-<body>
-  <header class="masthead">
-    <div class="wrap">
-      <strong>仕途 · 汉东</strong>
-      <a href="../">返回主站</a>
-    </div>
-  </header>
-  <main class="wrap">
-    <section id="intro" class="sheet intro" aria-labelledby="intro-title">
-      <p class="eyebrow">汉东省 · 干部生涯</p>
-      <h1 id="intro-title">从副县长开始</h1>
-      <p>你将到翠溪县任职。每季度处理一件工作，年底决定你的下一步。可以升迁、降职，也可以向其他县市申请同级调任。</p>
-      <button class="primary" type="button" id="start">就任翠溪县副县长</button>
-    </section>
-    <section id="career" aria-label="我的生涯" hidden>
-      <section class="sheet post" aria-labelledby="position">
-        <div class="post-line">
-          <p id="phase" class="eyebrow"></p>
-          <div class="post-actions">
-            <a href="#destination" id="transfer-link">申请调任</a>
-            <button type="button" class="quiet" id="reset">重新开档</button>
-          </div>
-        </div>
-        <h1 id="position"></h1>
-        <p id="duty"></p>
-        <p id="career-line" class="career-line"></p>
-      </section>
-
-      <div class="layout">
-        <section class="sheet" id="desk">
-          <h2 id="question" tabindex="-1"></h2>
-          <p id="brief"></p>
-          <p id="recent" class="receipt" role="status" hidden></p>
-          <div id="choices" class="choices" aria-label="本季度做法"></div>
-        </section>
-        <section class="sheet notice" id="notice" aria-labelledby="decision-title" hidden>
-          <p class="eyebrow">年度任免决定</p>
-          <h2 id="decision-title" tabindex="-1"></h2>
-          <p id="movement" class="movement"></p>
-          <p id="reason"></p>
-          <button type="button" class="primary" id="continue">到岗，开始下一年</button>
-        </section>
-        <aside class="sheet review" aria-label="年度考核与调任">
-          <h2>年度考核</h2>
-          <dl class="metrics">
-            <div><dt>本年实绩</dt><dd id="merit"></dd></div>
-            <div><dt>可用预算</dt><dd id="budget"></dd></div>
-            <div><dt>待核查项</dt><dd id="risk"></dd></div>
-          </dl>
-          <p id="promotion" class="review-line"></p>
-          <p class="review-line muted">实绩 5 分及以下，或核查确认违规，进入问责。</p>
-          <form id="transfer">
-            <label for="destination">申请同级调任</label>
-            <select id="destination"></select>
-            <button type="submit" class="quiet" id="apply">提交申请</button>
-            <p id="transfer-status" class="muted" role="status"></p>
-            <p class="muted">年末先处理问责，再办理调任申请，最后评估升迁。</p>
-          </form>
-        </aside>
-      </div>
-
-      <section class="sheet record" aria-labelledby="record-title">
-        <h2 id="record-title">任职履历</h2>
-        <ol id="history"></ol>
-      </section>
-      <p id="save-status" class="footnote"></p>
-    </section>
-    <p class="footnote">地区、职务顺序与考核规则均为游戏设定。每局最多 12 个任职年。</p>
-    <noscript><p>请启用 JavaScript 运行游戏。</p></noscript>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112e31"><title>我的仕途撼动 · 全国治理模拟器</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ef;color:#183134;font:15px/1.6 system-ui,sans-serif}header{background:#112e31;color:#fff;padding:20px 16px}header>div,main{max-width:1200px;margin:auto}header a{color:#c9ddcc;float:right}h1{font-size:clamp(26px,5vw,40px);margin:8px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px}main{padding:16px}nav,.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}button,select,input,.file{font:inherit;border:1px solid #aabdb5;background:white;border-radius:7px;padding:9px 12px;color:#17383b;max-width:100%}button,.file{cursor:pointer}button.primary,.on{background:#175747;color:white;border-color:#175747}button.link{border:0;padding:0;background:none;color:#176857;text-decoration:underline;text-align:left}section,article{background:white;padding:16px;border:1px solid #d5e0da;border-radius:12px;margin-bottom:12px}p{margin:6px 0 12px}small,#status{color:#526d65}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats strong{display:block;font-size:27px}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border-bottom:1px solid #dce5e1;text-align:left;vertical-align:top;min-width:75px}th{background:#e3eee8;color:#18473b;white-space:nowrap}td:last-child{min-width:120px}a{color:#176857}.muted{color:#657b73}#import{display:none}@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:10px}section{padding:12px}header{padding:16px}.toolbar button{flex:1}td{min-width:85px}}
+</style></head><body><header><div><a href="../">返回主站</a><small style="color:#b4d5c4">全国干部生涯与地方治理模拟器 · V0.1</small><h1>我的仕途撼动</h1><p>全国同一存档 · 自动任免 · 地方治理 · 虚构人物</p></div></header><main><div class="toolbar"><button class="primary" id="next">下一年 →</button><button id="save">保存</button><button id="continue">继续</button><button id="reset">重开</button><button id="export">导出存档</button><label class="file">导入存档<input id="import" type="file" accept=".json"></label></div><p id="status" role="status"></p><nav><label>地区 <select id="region"></select></label><label>年报 <select id="year"></select></label></nav><nav><button data-view="report">全国 / 地区年报</button><button data-view="people">干部履历</button><button data-view="posts">岗位权限</button><button data-view="test">验收与来源</button></nav><h2 id="headline"></h2><p class="muted" id="sub"></p><div id="content"></div><noscript>请启用 JavaScript。</noscript></main><script>const E=(function engine(){
+const provinces="北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆".split(" ");
+const ranks=["无领导职务","县处级副职","县处级正职","厅局级副职","厅局级正职","省部级副职","省部级正职"];
+const sources=[
+["重庆2025-11-07公告","https://admin.cq.gov.cn/zwgk/zfxxgkml/szfwj/qtgw/202511/t20251107_15148513.html"],
+["儋州国函〔2015〕41号（批复转载）","https://zh.wikisource.org/wiki/国务院关于同意海南省调整儋州市行政区划的批复"],
+["湖北2023区划","https://webadmin.fohb.gov.cn/info/2023-05/20230510091400_247.html"],
+["常州2024年末区划","https://www.changzhou.gov.cn/ns_class/zjcz_01_01"],
+["浙江2026省管县财政说明","https://czt.xinjiang.gov.cn/xjczt/c115016/202609/dc7534d5b9c94672bdf51c504f0ebaf1.shtml"],
+["济源政府概况及两块牌子","https://www.jiyuan.gov.cn/shiqing/jygk/gk/"],
+["济源2019挂牌","https://www.jiyuan.gov.cn/shizf/zfcwh/t812261.html"],
+["宪法第101、104条","https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958942.html"],
+["公务员法","https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6af2e9cf52224593b4dc15258bb34860.html"],
+["政务处分法第27条","https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958919.html"],
+["海南现行区划","https://www.gdeto.gov.hk/sc/doing_business/hainan_intro.html"],
+["北京2024区划","https://mzj.beijing.gov.cn/art/2025/1/6/art_9984_684678.html"]];
+const metro=["北京","天津","上海","重庆"],aut=["内蒙古","广西","西藏","宁夏","新疆"];
+const specs=[];
+function spec(id,name,province,type,parent,finance,from,to,level,source,alias="",notes=""){
+specs.push({id,name,province,type,parent,finance,from,to,level,source,alias,notes,management:"具体干部管理权限待核实；模型使用同级组织考察与跨级协调",institution:level===null?"待核实":ranks[level].replace(/正职|副职/,""),appointment:type==="中央部委"?"国务院或依法有权机关（具体岗位待核实）":type==="省级"||type==="直辖市"?"本级人大选举；闭会期间依法处理":id==="jy"?"市长：本级人大；管委会主任：省政府任免，具体程序待核实":"本级人大选举；闭会期间依法处理"});
+}
+for(const p of provinces)spec("p-"+p,p,p,metro.includes(p)?"直辖市":"省级","中央","中央与省级财政",1900,9999,6,7,"","省级代表岗位；非全量实际职数");
+spec("central","中央部委样本","中央","中央部委","国务院","中央财政",1900,9999,6,8,"","以部级领导岗位作模拟样本；不对应真实在任人员");
+spec("bjdc","东城区","北京","市辖区","北京市","待核实",2010,9999,4,11);
+spec("tjhp","和平区","天津","市辖区","天津市","待核实",1900,9999,4,null);
+spec("shhp","黄浦区","上海","市辖区","上海市","待核实",2011,9999,4,null);
+spec("cqjb","江北区","重庆","市辖区","重庆市","待核实",1900,2024,4,0);
+spec("cqyb","渝北区","重庆","市辖区","重庆市","待核实",1900,2024,4,0);
+spec("cqbb","北碚区","重庆","市辖区","重庆市","待核实",1900,9999,4,0,"","2025五街道划出、原渝北五镇划入");
+spec("cqlj","两江新区","重庆","市辖区级行政区","重庆市","待核实",2025,9999,null,0,"","2025-11-07公告；原江北、渝北大部及北碚五街道；原渝北五镇划归北碚。新岗位职务层次待核实");
+spec("hnqh","琼海市","海南","省直辖县级市","海南省直接管辖","待核实",1900,9999,2,10);
+spec("hnd0","儋州市","海南","省直辖县级市","海南省直接管辖","待核实",1993,2014,2,1);
+spec("hnd1","儋州市","海南","地级市","海南省","待核实",2015,9999,4,1,"","2015-02-19批复；按年末区划切换");
+for(const [id,name] of [["hbxt","仙桃市"],["hbqj","潜江市"],["hbtm","天门市"],["hbsn","神农架林区"]])spec(id,name,"湖北",id==="hbsn"?"省直辖林区":"省直辖县级市","湖北省直接管辖","待核实",1994,9999,id==="hbsn"?null:2,2);
+spec("jscz","常州市","江苏","地级市","江苏省","待核实",1900,9999,4,3);
+spec("jsly","溧阳市","江苏","县级市","常州市代管","待核实",1990,9999,2,3);
+spec("zjsample","浙江县级财政样本","浙江","县级行政样本","地级市行政管理（示例）","省直接结算（2026资料；历史适用范围待核实）",1900,9999,2,4,"","抽象样本，不冒充具体县");
+spec("jy0","济源市","河南","省直辖县级市","河南省","待核实",1997,2018,2,6);
+spec("jy","济源市","河南","县级市／省政府派出机构并存","河南省","待核实",2019,9999,null,5,"济源产城融合示范区管委会","同一机构及治理账本；管委会机构规格正厅级；个人层次待核实");
+function active(y){return specs.filter(x=>x.from<=y&&y<=x.to)}
+function slots(x){let a=x.type==="中央部委"?["部长样本","副部长样本"]:x.type==="省级"?(aut.includes(x.name)?["自治区主席","副主席"]:["省长","副省长"]):x.type==="直辖市"?["市长","副市长"]:x.id==="jy"?["市长兼管委会主任（模拟兼任）","副市长样本"]:x.id==="hbsn"?["林区区长","副区长"]:x.type.includes("区")?["区长","副区长"]:["市长","副市长"];return a.map((title,i)=>({id:x.id+":"+i,unit:x.id,province:x.province,title,level:x.level===null?null:x.level-i,institution:x.id==="jy"?"管委会正厅级；市政府县级建制":x.institution,quota:1,qualification:"模拟：相同层次或下一层次任满2年；任职考察合格；须有空缺",management:x.management,appointment:x.appointment,from:x.from,to:x.to,compatibility:x.id==="jy"&&i===0?["管委会主任"]:[],mode:"正式",basis:"代表岗位；具体高低配与职数待核实"}))}
+const names=["沈","林","周","陆","许","程","顾","韩","郑","梁","邵","杜","宋","方","何","陈"];
+function rng(s){s.r=(Math.imul(s.r,1664525)+1013904223)>>>0;return s.r/4294967296}
+const rd=(s,a,b)=>a+(b-a)*rng(s), rnd=(v)=>Math.round(v*100)/100;
+function push(s,c,kind,detail,old=null,nw=null){const e={year:s.year,kind,detail,old:old?{...old}:null,new:nw?{...nw}:null};c.history.push(e);s.events.push({id:c.id,name:c.name,...e});}
+function make(s,level,job=null){let n=s.people.length+1;const c={id:"C"+String(n).padStart(3,"0"),name:n===1?"案例干部·甲":names[(n-1)%names.length]+"·模拟"+String(n).padStart(3,"0"),age:n===1?59:Math.floor(rd(s,38,58)),level,grade:"待核实（独立于职务）",job:job?.id||null,tenure:Math.floor(rd(s,2,5)),status:"在职",ability:rnd(rd(s,40,94)),duty:rnd(rd(s,30,95)),discipline:rnd(rd(s,50,100)),merit:0,lazy:0,history:[],benefits:[],pension:"未退休",case:"无",party:"党员（模拟）",public:"在职公职",mode:"正式",attachments:job?.compatibility||[],origin:job?.province||"后备"};s.people.push(c);if(job)push(s,c,"初始任职","模拟开档履历",null,job);return c}
+function metric(s,u){const wealth=rd(s,0,1), base=36+wealth*50;return {unit:u.id,wealth:rnd(wealth),v:[rnd(90+wealth*7),rnd(2+wealth*5),rnd(base),rnd(base),rnd(55+wealth*35),rnd(rd(s,20,85))],projects:[],rows:[]}}
+function init(seed=20261130,start=2022){let s={version:1,seed,r:seed>>>0,year:start-1,start,people:[],units:{},events:[],reports:[],jobs:[],audit:[]};s.jobs=active(s.year).flatMap(slots);for(const u of active(s.year))s.units[u.id]=metric(s,u);const central=s.jobs.find(j=>j.id==="central:1");make(s,5,central);for(const j of s.jobs)if(j.id!==central.id)make(s,j.level,j);for(let i=0;i<72;i++)make(s,1+i%6);s.events=[];return s}
+function appoint(s,c,j,why){const old=s.jobs.find(x=>x.id===c.job)||null;const prior=c.level;c.job=j.id;c.level=j.level;c.tenure=0;c.attachments=j.compatibility;c.origin=j.province;let kind=old?(prior===null||j.level===null?"调任（层次待核实）":j.level>prior?"升迁":j.level<prior?"降职":"平调"):"补缺任职";if(old&&old.province!==j.province)kind+=(old.province==="中央"||j.province==="中央")?"·央地交流":"·跨省";push(s,c,kind,why+"；模拟正式任免："+j.appointment,old,j)}
+function release(s,c,kind,why){let old=s.jobs.find(j=>j.id===c.job)||null;c.job=null;c.attachments=[];c.tenure=0;push(s,c,kind,why,old,null)}
+function step(s){
+s.year++;s.events=[];let y=s.year;const next=active(y).flatMap(slots);const old=s.jobs.slice();for(const c of s.people)if(c.job&&!next.some(j=>j.id===c.job))release(s,c,"区划撤并免原职","年末区划版本切换；新职须另行任免");
+if(y===2025){const a=s.units.cqjb,b=s.units.cqyb,k=s.units.cqbb;if(a&&b&&k){const fresh=metric(s,specs.find(x=>x.id==="cqlj"));fresh.v=a.v.map((v,i)=>rnd(.48*v+.42*b.v[i]+.1*k.v[i]));fresh.projects=[...a.projects,...b.projects];s.units.cqlj=fresh;k.v=k.v.map((v,i)=>rnd(.9*v+.1*b.v[i]));s.audit.push({year:y,kind:"重庆撤并",detail:"江北/渝北原岗位解除；两江及北碚按公告切换，指数衔接权重为模拟，非真实人口或财政划拨"})}}
+if(y===2015&&s.units.hnd0){s.units.hnd1={...s.units.hnd0,unit:"hnd1",projects:[...s.units.hnd0.projects],rows:[]};s.audit.push({year:y,kind:"儋州升格",detail:"旧县级岗位撤销、新地级岗位独立设立；非自动升职"})}
+if(y===2019&&s.units.jy0)s.units.jy={...s.units.jy0,unit:"jy",rows:[]};
+s.jobs=next;
+const macro=rnd(rd(s,-.8,1.8));const rows=[];
+for(const u of active(y)){
+let m=s.units[u.id]||(s.units[u.id]=metric(s,u));let c=s.people.find(p=>p.job===u.id+":0");let cap=c?c.ability:38, duty=c?c.duty:35;let disaster=rng(s)<.15?rnd(rd(s,.8,4)):0;let oldProjects=m.projects.filter(p=>p.end>=y);let inherited=oldProjects.filter(p=>p.owner!==c?.id).length*.55;let own=oldProjects.filter(p=>p.owner===c?.id).length*.55;let action=rnd((cap+duty-90)/35*(.5+m.wealth));if(c&&rng(s)<.55){m.projects.push({id:u.id+"-"+y,name:["基层医疗扩容","校园改造","供水防灾","就业服务"][Math.floor(rd(s,0,4))],owner:c.id,start:y,end:y+2});action+=.35}
+const prev=[...m.v], external=[macro*.35,macro*.08,macro*.25,macro*.2,macro*.1,-macro*.6], shock=[-disaster*.5,-disaster*.06,-disaster*.4,-disaster*.2,-disaster,-disaster*.0+disaster*.7], prior=[inherited*.2,inherited*.07,inherited,inherited,inherited,.1*inherited], self=[action*.4,action*.09,action+own,action+own,action+own,action*.2+own*.2];let contrib=[];m.v=prev.map((v,i)=>{let lim=i===1?50:i===5?250:100;let v2=rnd(Math.max(0,Math.min(lim,v+external[i]+shock[i]+prior[i]+self[i])));contrib.push({previous:v,current:v2,macro:rnd(external[i]),disaster:rnd(shock[i]),inherited:rnd(prior[i]),own:rnd(self[i]),boundary:rnd(v2-v-external[i]-shock[i]-prior[i]-self[i])});return v2});let row={unit:u.id,name:u.name,province:u.province,leader:c?.id||null,contrib,disaster,projects:m.projects.filter(p=>p.end>=y).map(p=>({...p}))};rows.push(row);m.rows.push({year:y,...row});
+if(c){c.merit=rnd(self.slice(0,5).reduce((a,b)=>a+b,0));c.lazy=duty<45?c.lazy+1:0;push(s,c,"年度治理","实绩 "+c.merit+"；履职 "+c.duty+"；纪律 "+c.discipline+"；灾害 "+disaster+"；前任项目 "+inherited);if(disaster>=3&&duty<50){c.lazy++;push(s,c,"责任核查","灾害与履职不足并存，模拟核查；非灾害自动归责")}}}
+let fixture=s.people[0];
+for(const c of s.people){c.age++;if(c.job)c.tenure++;if(c.status!=="在职")continue;
+if(c===fixture){if(y===s.start){release(s,c,"退休","虚构固定验收案例，退休前副部级");c.status="退休";c.public="退休";c.pension="基本养老金单列；模拟金额未设";c.benefits.push({item:"正部级医疗待遇",basis:"虚构个案批准文件 SIM-01（不代表普遍政策）",from:y,to:null});push(s,c,"待遇批准","正部级医疗待遇获批；不改变最后职务层次");}continue}
+if(c.age>=60){release(s,c,"退休","模拟统一退休阈值60岁（非现实退休年龄规则）");c.status="退休";c.public="退休";c.pension="基本养老金单列，金额待核";continue}
+if(c.job&&c.lazy>=3){const oldj=s.jobs.find(j=>j.id===c.job);const down=s.jobs.find(j=>j.province===oldj.province&&j.level!==null&&j.level===oldj.level-1&&!s.people.some(p=>p.job===j.id));if(down)appoint(s,c,down,"长期履职不足，经模拟考察降职");else release(s,c,"免职","长期懒政，经模拟考察免职");c.lazy=0;continue}
+if(c.job&&rng(s)<.035&&(c.discipline<80||rng(s)<.15)){c.discipline=rnd(Math.max(0,c.discipline-18));push(s,c,"纪律核查","模拟发现违纪线索，治理实绩保留");if(c.discipline<47){release(s,c,"免职","模拟审查认定严重违纪");c.party="开除党籍";push(s,c,"党纪处分","开除党籍生效");c.public="开除公职";push(s,c,"政务处分","开除公职生效；两项均生效：双开");c.status="双开"}}}
+if(y===s.start+2){fixture.case="立案调查";push(s,fixture,"退休后立案","旧案线索；依据政务处分法第27条，不再给予政务处分")}
+if(y===s.start+3){fixture.party="开除党籍";fixture.benefits[0].to=y;fixture.case="移送审查起诉";push(s,fixture,"党纪处分","开除党籍（模拟）");push(s,fixture,"待遇取消","正部级医疗待遇取消；基本养老金另列，具体依法核定；第27条模拟");push(s,fixture,"移送审查起诉","模拟检察程序")}
+if(y===s.start+4){fixture.case="判决生效";push(s,fixture,"判决生效","虚构司法判决已生效")}
+if(y===s.start+5){fixture.case="交付执行";fixture.status="服刑";push(s,fixture,"交付执行","虚构明确收押安排：秦城监狱；不代表真实分配规律")}
+const occupied=()=>new Set(s.people.filter(c=>c.job).map(c=>c.job));let moved=new Set(), vacancyChains=0;
+for(let pass=0;pass<8;pass++){let changed=false;let occ=occupied();for(const j of s.jobs.slice().sort((a,b)=>(b.level??-1)-(a.level??-1))){if(occ.has(j.id))continue;
+let candidates=s.people.filter(c=>c.status==="在职"&&c!==fixture&&!moved.has(c.id)&&c.discipline>=50&&c.duty>=43&&c.age<60&&j.level!==null&&c.level!==null&&((c.level===j.level&&(!c.job||c.tenure>=3))||(c.level===j.level-1&&c.tenure>=2))&&(!c.job||rng(s)<.45));if(!candidates.length)continue;
+candidates.sort((a,b)=>(b.ability+b.duty+b.merit+b.discipline*.25)-(a.ability+a.duty+a.merit+a.discipline*.25));
+let c=candidates[0],former=c.job;appoint(s,c,j,"空缺、模拟资格与考察通过；治理能力/履职/纪律分开评估");if(former){occ.delete(former);vacancyChains++}occ.add(j.id);moved.add(c.id);changed=true}if(!changed)break}
+for(const c of s.people)if(c.job&&!moved.has(c.id)&&!s.events.some(e=>e.id===c.id&&e.kind==="初始任职"))push(s,c,"留任","模拟年度考察；原岗位不变");
+const report={year:y,macro,rows,events:s.events.map(e=>({...e})),vacancyChains,vacancies:s.jobs.length-occupied().size};s.reports.push(report);return report}
+function validate(s){let jobs=s.people.filter(c=>c.job).map(c=>c.job);let last=s.reports.at(-1);return {unique:new Set(jobs).size===jobs.length,active:jobs.every(j=>s.jobs.some(k=>k.id===j)),oneLedger:new Set(last.rows.map(r=>r.unit)).size===last.rows.length,provinceCount:new Set(last.rows.filter(r=>r.unit.startsWith("p-")).map(r=>r.province)).size===31,jiYuan:last.rows.filter(r=>r.unit==="jy"||r.unit==="jy0").length===1,chongqing:s.year<2025?last.rows.some(r=>r.unit==="cqjb")&&!last.rows.some(r=>r.unit==="cqlj"):!last.rows.some(r=>r.unit==="cqjb"||r.unit==="cqyb")&&last.rows.some(r=>r.unit==="cqlj"),danzhou:last.rows.filter(r=>r.unit==="hnd0"||r.unit==="hnd1").length===1,contribution:last.rows.every(r=>r.contrib.every(c=>Math.abs(c.current-c.previous-c.macro-c.disaster-c.inherited-c.own-c.boundary)<.05))}}
+function test(){let s=init(),results=[];for(let i=0;i<10;i++){let r=step(s);let v=validate(s);results.push({year:r.year,regions:r.rows.length,events:r.events.length,cross:r.events.filter(e=>e.kind.includes("跨省")).length,central:r.events.filter(e=>e.kind.includes("央地")).length,chain:r.vacancyChains,vacancies:r.vacancies,pass:Object.values(v).every(Boolean)})}let h=init(20261130,2014);step(h);let before=h.reports.at(-1).rows.some(r=>r.unit==="hnd0");step(h);let after=h.reports.at(-1).rows.some(r=>r.unit==="hnd1")&&!h.reports.at(-1).rows.some(r=>r.unit==="hnd0");let f=s.people[0];return {results,danzhou:before&&after,retiredCase:f.history.map(e=>e.kind),casePass:f.status==="服刑"&&f.benefits[0].to===s.start+3&&f.history.some(e=>e.kind==="判决生效"),first:{people:s.people.length,rows:s.reports[0].rows.length,events:s.reports[0].events.length,macro:s.reports[0].macro},audit:s.audit}}
+return {provinces,ranks,sources,specs,init,step,validate,test,active};
+})();(function ui(E){
+const $=id=>document.getElementById(id), esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), fmt=n=>Number(n).toFixed(2), key="national-career-v1";let s,region="全国",view="report",person="C001",yr;
+function fresh(){s=E.init();E.step(s);yr=s.year}
+try{let raw=localStorage.getItem(key);s=raw?JSON.parse(raw):null;if(!s||s.version!==1||!s.reports?.length)fresh();}catch(e){fresh()}yr=s.year;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$("status").textContent="已保存 "+s.year+" 年"}catch(e){$("status").textContent="本地存储不可用，请导出存档"}}
+function table(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(v=>'<th>'+esc(v)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'}
+const btn=(id,label)=>'<button class="link" data-person="'+esc(id)+'">'+esc(label)+'</button>';
+const labels=["就业率（%）","居民年收入（万元）","医疗指数","教育指数","供水防灾指数","债务压力指数"];
+function render(){let r=s.reports.find(a=>a.year===yr)||s.reports.at(-1);$("headline").textContent=r.year+" 年度报告";$("sub").textContent="全国存档 · "+s.year+" 年末 · 固定种子 "+s.seed+" · 全部人物和数值均为模拟";$("year").innerHTML=s.reports.map(x=>'<option '+(x.year===r.year?"selected":"")+'>'+x.year+'</option>').join("");$("region").value=region;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===view));
+let body="";
+if(view==="report"){let rows=r.rows.filter(x=>region==="全国"||x.province===region);let events=r.events.filter(e=>region==="全国"||e.old?.province===region||e.new?.province===region||rows.some(a=>a.leader===e.id));let moves=events.filter(e=>!["年度治理","留任"].includes(e.kind));body='<div class="stats"><article><small>全国省级覆盖</small><strong>31</strong></article><article><small>本视图治理账本</small><strong>'+rows.length+'</strong></article><article><small>任免 / 其他事件</small><strong>'+moves.length+'</strong></article><article><small>全国年末空缺</small><strong>'+r.vacancies+'</strong></article></div><section><h2>治理年报</h2><p>全国行情指数 '+fmt(r.macro)+'；以下为样本账本，不将省级和下辖地区相加，不代表真实统计。</p>'+table(["地区","就业率","收入","医疗","教育","供水防灾","债务压力","任内主责"],rows.map(a=>[esc(a.province+" / "+a.name),...a.contrib.map(c=>fmt(c.previous)+" → "+fmt(c.current)),a.leader?btn(a.leader,a.leader):"空缺"]))+'</section><section><h2>年度任免及案件</h2>'+table(["干部","事项","原职","新职","原因"],moves.map(e=>[btn(e.id,e.name),esc(e.kind),esc(e.old?e.old.province+" "+e.old.title+" "+(E.ranks[e.old.level]||"待核实"):"—"),esc(e.new?e.new.province+" "+e.new.title+" "+(E.ranks[e.new.level]||"待核实"):"—"),esc(e.detail+"；兼任 "+(e.old?.compatibility||[]).join("、")+" → "+(e.new?.compatibility||[]).join("、"))]))+'</section>';
+if(region!=="全国")for(const a of rows){let u=E.specs.find(x=>x.id===a.unit);body+='<section><h2>'+esc(a.name)+' · 地区档案</h2><p>'+esc([u.type,u.parent,"财政："+u.finance,"干部管理："+u.management,"正式任免："+u.appointment,"有效年："+u.from+"—"+(u.to===9999?"至今":u.to),u.alias,u.notes].join("｜"))+'</p>'+table(["指标","上年","本年","行情","灾害","前任工程","本任","边界调整"],a.contrib.map((c,i)=>[labels[i],...["previous","current","macro","disaster","inherited","own","boundary"].map(k=>fmt(c[k]))]))+'<h3>跨年工程</h3>'+table(["项目","责任干部","起止年份"],a.projects.map(p=>[esc(p.name),btn(p.owner,p.owner),esc(p.start+"—"+p.end)]))+'</section>'}}
+if(view==="people"){let c=s.people.find(p=>p.id===person)||s.people[0];let hist=c.history.filter(e=>e.year<=r.year);let current=c.job?s.jobs.find(j=>j.id===c.job):null;body='<section><h2>干部检索</h2><input id="search" placeholder="输入编号或模拟姓名"><select id="people">'+s.people.map(p=>'<option value="'+p.id+'" '+(p.id===c.id?"selected":"")+'>'+esc(p.id+" "+p.name)+'</option>').join("")+'</select><h2>'+esc(c.name)+'</h2><p>当前存档：'+esc(c.status+"｜"+(current?current.province+" "+current.title:"无现任岗位")+"｜职务层次："+(E.ranks[c.level]||"待核实")+"｜职级："+c.grade+"｜年龄："+c.age+"｜任期："+c.tenure+"｜兼任："+(c.attachments.join("、")||"无")+"｜任职方式："+c.mode)+'</p><p>能力 '+c.ability+' / 履职 '+c.duty+' / 纪律 '+c.discipline+' / 实绩 '+c.merit+' · 党籍 '+esc(c.party)+' · 公职 '+esc(c.public)+' · 案件 '+esc(c.case)+'</p><p>基本养老金：'+esc(c.pension)+'</p>'+table(["待遇项目","依据","生效年","取消年"],c.benefits.map(b=>[esc(b.item),esc(b.basis),b.from,b.to||"—"]))+'<h3>截至 '+r.year+' 年的履历（上方状态为当前存档）</h3>'+table(["年份","事项","原岗位","新岗位","依据 / 理由"],hist.slice().reverse().map(e=>[e.year,esc(e.kind),esc(e.old?e.old.province+" "+e.old.title+" "+(E.ranks[e.old.level]||"待核实"):"—"),esc(e.new?e.new.province+" "+e.new.title+" "+(E.ranks[e.new.level]||"待核实"):"—"),esc(e.detail)]))+'</section>'}
+if(view==="posts"){body='<section><h2>岗位及权限 · 当前存档</h2>'+table(["地区","岗位","机构规格","层次","职数","资格","干部管理","正式任免","状态"],s.jobs.filter(j=>region==="全国"||j.province===region).map(j=>{let p=s.people.find(c=>c.job===j.id);return [esc(j.province+" / "+E.specs.find(x=>x.id===j.unit).name),esc(j.title),esc(j.institution),esc(E.ranks[j.level]||"待核实"),j.quota,esc(j.qualification),esc(j.management),esc(j.appointment),p?btn(p.id,p.name):"空缺"]}))+'</section>'}
+if(view==="test"){let t=E.test();body='<section><h2>固定种子十年实测</h2>'+table(["年份","账本","事件","跨省","央地","连锁释放","空缺","校验"],t.results.map(x=>[x.year,x.regions,x.events,x.cross,x.central,x.chain,x.vacancies,x.pass?"通过":"失败"]))+'<p>儋州2014/2015独立回归：'+(t.danzhou?"通过":"失败")+'；退休案件链：'+(t.casePass?"通过":"失败")+'</p><p>'+esc(t.retiredCase.join(" → "))+'</p><h3>制度资料</h3>'+E.sources.map(([name,url])=>'<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(name)+'</a></p>').join("")+'<p>模型局限：代表岗位与任免阈值、财力、数值全部试算；具体编制、干部管理权限、高低配、历史财政政策未全面核实，未知层次不自动晋升。年末区划版本不等于日内精确任免。退休年龄统一60为模拟简化。</p></section>'}
+$("content").innerHTML=body;document.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{person=b.dataset.person;view="people";render();window.scrollTo(0,0)});if($("people")){$("people").onchange=e=>{person=e.target.value;render()};$("search").oninput=e=>{let q=e.target.value.trim();let match=s.people.find(p=>(p.id+p.name).includes(q));if(q&&match)$("people").value=match.id};$("search").onkeydown=e=>{if(e.key==="Enter"){person=$("people").value;render()}}}
+}
+$("region").innerHTML=["全国",...E.provinces,"中央"].map(p=>'<option>'+p+'</option>').join("");$("region").onchange=e=>{region=e.target.value;view="report";render()};$("year").onchange=e=>{yr=+e.target.value;render()};document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});$("next").onclick=()=>{E.step(s);yr=s.year;view="report";save();render()};$("save").onclick=save;$("continue").onclick=()=>{try{let raw=localStorage.getItem(key);if(raw){s=JSON.parse(raw);yr=s.year;render()}}catch(e){$("status").textContent="读取失败"}};$("reset").onclick=()=>{if(confirm("重开将覆盖当前本地存档，确定？")){fresh();region="全国";view="report";save();render()}};$("export").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:"application/json"}));a.download="shitu-"+s.year+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$("import").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.version!==1||!x.reports?.length||!Object.values(E.validate(x)).every(Boolean))throw Error();s=x;yr=s.year;save();render()}catch(err){$("status").textContent="无效存档，未覆盖"}};render();save();
+})(E);</script></body></html>
