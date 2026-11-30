@@ -3,82 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101821">
-  <title>仕途·汉东 | V0.2</title>
-  <link rel="stylesheet" href="./style.css?v=0.2">
-  <script type="module" src="./app.mjs?v=0.2"></script>
+  <meta name="theme-color" content="#17394a">
+  <title>仕途·汉东｜重制版</title>
+  <link rel="stylesheet" href="./play.css?v=rebuild-1">
+  <script type="module" src="./play.mjs?v=rebuild-1"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div>
-      <p class="eyebrow">虚构治理沙盘</p>
-      <h1>仕途 · 汉东</h1>
-    </div>
-    <div class="masthead-meta">
-      <span>V0.2</span>
+  <header class="site-top">
+    <div class="wrap mast">
+      <span>仕途 · 汉东</span>
       <a href="../">返回主站</a>
     </div>
   </header>
-  <main>
-    <section class="overview" aria-label="模拟进度">
-      <div>
-        <p class="eyebrow">待结算月份</p>
-        <p id="clock" class="clock"></p>
-        <p class="muted">三座城市同步推进，可分别设置各市下一阶段的政策。</p>
-      </div>
-      <div class="controls">
-        <button type="button" id="reset">重新开始</button>
-        <button type="button" id="year">推进 12 个月</button>
-        <button type="button" class="primary" id="month">推进 1 个月</button>
-      </div>
+  <main class="wrap">
+    <section class="sheet intro" id="intro" aria-labelledby="intro-title">
+      <p class="place">汉东省 · 宁川市</p>
+      <h1 id="intro-title">如果你当一年市委书记</h1>
+      <p class="lede">你接手一座城市。每个月会遇到一件事，选一个做法，就会看到民生、就业和预算的变化。</p>
+      <p>一年共 12 次决策。年底会结算成绩，核查你经手的项目。</p>
+      <button class="primary" type="button" id="start">开始上任</button>
     </section>
-    <section class="cities" id="cities" aria-label="选择城市与干部"></section>
-    <div class="dashboard">
-      <section class="panel" aria-labelledby="profile-heading">
-        <h2 id="profile-heading"></h2>
-        <p id="profile"></p>
-        <dl class="details" id="details"></dl>
-        <p class="rule" id="operations"></p>
-        <h3>施政方向</h3>
-        <div class="policies" id="policies" role="group" aria-label="施政方向"></div>
-        <div class="controls">
-          <button type="button" id="review">发起履职评估</button>
-          <button type="button" id="audit">发起独立核查</button>
+
+    <section id="game" aria-label="宁川市任期" hidden>
+      <div class="office">
+        <p class="place" id="month"></p>
+        <button class="quiet" type="button" id="restart">重新上任</button>
+      </div>
+      <dl class="scores" aria-label="城市现况与年底目标">
+        <div><dt>民生</dt><dd id="life"></dd><small>年底至少 70</small></div>
+        <div><dt>就业</dt><dd id="jobs"></dd><small>年底至少 25</small></div>
+        <div><dt>可用预算</dt><dd id="budget"></dd><small>年底至少剩 12 点</small></div>
+      </dl>
+      <p id="receipt" class="receipt" role="status"></p>
+      <section class="sheet" id="decision">
+        <h1 id="question" tabindex="-1"></h1>
+        <p id="brief" class="lede"></p>
+        <p class="instruction">选一个做法，立即结算这个月。</p>
+        <div class="choices" id="choices"></div>
+      </section>
+      <section class="sheet" id="result" hidden>
+        <p class="place">年度考核</p>
+        <h1 id="verdict" tabindex="-1"></h1>
+        <ul class="checks" id="checks"></ul>
+        <div id="findings" hidden>
+          <h2>项目核查结果</h2>
+          <ul id="finding-list"></ul>
         </div>
-        <p class="feedback" id="feedback" role="status"></p>
-        <p class="muted storage" id="storage"></p>
       </section>
-      <section class="panel" aria-labelledby="feed-heading">
-        <h2 id="feed-heading">省内动态</h2>
-        <ol class="feed" id="feed" tabindex="0" aria-label="事件记录"></ol>
-      </section>
-    </div>
-    <section class="panel history" aria-labelledby="history-heading">
-      <h2 id="history-heading">履职台账</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="履职台账明细">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">结算月份</th><th scope="col">干部</th><th scope="col">记录类型</th>
-              <th scope="col">群众生活</th><th scope="col">真实政绩</th><th scope="col">上报政绩</th>
-              <th scope="col">组织评价</th><th scope="col">财政压力</th><th scope="col">损失指数</th><th scope="col">任职状态</th>
-            </tr>
-          </thead>
-          <tbody id="history"></tbody>
-        </table>
-      </div>
+      <details class="sheet ledger" id="ledger" hidden>
+        <summary>查看历月决策</summary>
+        <ol id="past"></ol>
+      </details>
+      <p class="save-status" id="save-status"></p>
     </section>
-    <details class="panel rules">
-      <summary>评估、核查与任用规则</summary>
-      <ul>
-        <li>连续拖延至少 3 个月且民生低于 65 时，履职评估可作出免职决定。民生低于 60 时，可进入整改。</li>
-        <li>独立核查在下一次月结审阅项目凭证、资金流水和验收记录。履职免职后，已启动的核查继续结算。</li>
-        <li>任用考察至少在首年结算后启动，要求民生和真实政绩均达 70、组织评价达 80、财政压力至多 70，并通过履职与核查条件校验。至少 3 个月后可发起复核。</li>
-        <li>干部离任后由留任班子维持基本服务、缓释财政压力。历史民生和政绩仍归原市，核查结论单独记录。</li>
-      </ul>
-      <p>人物、城市、资料与指数均为虚构。指标采用 0–100 的沙盘刻度。</p>
-    </details>
-    <noscript><p>请启用 JavaScript 运行模拟。</p></noscript>
+    <p class="footnote">宁川市及所有情节均为虚构。分数和预算点仅用于游戏。</p>
+    <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
   </main>
 </body>
 </html>
