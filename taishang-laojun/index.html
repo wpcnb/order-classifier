@@ -9,14 +9,14 @@
 <body>
 <header><div class="wrap"><strong>太上老君 · AI炼丹炉</strong><a href="../">返回主站</a></div></header>
 <main class="wrap">
-<section class="hero"><p class="eyebrow">创作工作台 / V1.0</p><h1>一炉一稿，先有判断。</h1><p class="muted">为短视频、足球评论与日常创作准备素材、选题、口播和标题。</p><span class="tag">适配平板及手机 · 原版技能 V0.9.0</span></section>
+<section class="hero"><p class="eyebrow">创作工作台 / V1.0</p><h1>一炉一稿，先有判断。</h1><p class="muted">为短视频与日常创作准备素材、选题、口播和标题。</p><span class="tag">适配平板及手机 · 原版技能 V0.9.0</span></section>
 <div class="grid"><aside class="card"><h2>01 选择炼丹模块</h2><div id="modules" class="modules" role="group" aria-label="创作模块"></div><p class="muted">选择模块后填写右侧素材。自动总控会让 AI 判断最适合的任务。</p><div class="links"><a href="docs/mindmap/preview.html">原版全景图</a><a href="docs/install-guide.md">安装说明（Markdown）</a></div></aside>
 <section class="card"><h2 id="moduleTitle">02 填写创作需求</h2><p id="moduleDesc" class="muted"></p><form id="brief">
-<div class="fields"><div><label for="niche">创作领域</label><input id="niche" maxlength="180" placeholder="例如：足球赛事评论"></div><div><label for="platform">发布平台</label><select id="platform"><option>抖音</option><option>视频号</option><option>小红书</option><option>快手</option><option>B站</option><option>YouTube</option><option>其他</option></select></div></div>
-<div class="fields"><div><label for="audience">目标观众</label><input id="audience" maxlength="300" placeholder="例如：关注曼联的球迷"></div><div><label for="duration">视频时长</label><select id="duration"><option>30–60秒</option><option>15–30秒</option><option>60–90秒</option><option>1–3分钟</option><option>不限</option></select></div></div>
+<div class="fields"><div><label for="niche">创作领域</label><input id="niche" maxlength="180" placeholder="例如：城市生活观察"></div><div><label for="platform">发布平台</label><select id="platform"><option>抖音</option><option>视频号</option><option>小红书</option><option>快手</option><option>B站</option><option>YouTube</option><option>其他</option></select></div></div>
+<div class="fields"><div><label for="audience">目标观众</label><input id="audience" maxlength="300" placeholder="例如：关注本地生活的观众"></div><div><label for="duration">视频时长</label><select id="duration"><option>30–60秒</option><option>15–30秒</option><option>60–90秒</option><option>1–3分钟</option><option>不限</option></select></div></div>
 <label for="material">真实素材、参考文案或数据（可选）</label><textarea id="material" maxlength="60000" placeholder="输入已知事实、自己的观点、素材或参考文案；需要核实的内容请注明。"></textarea>
-<label for="task">本次要完成什么？</label><textarea id="task" maxlength="12000" required placeholder="例如：根据我提供的赛后资料写一条60秒口播，观点鲜明但不编造事实。"></textarea>
-<div class="actions"><button type="submit" id="build">生成炼丹指令</button><button class="secondary" type="button" id="example">填入足球示例</button><button class="secondary" type="reset">清空</button></div></form>
+<label for="task">本次要完成什么？</label><textarea id="task" maxlength="12000" required placeholder="例如：根据我提供的采访资料写一条60秒口播，观点鲜明但不编造事实。"></textarea>
+<div class="actions"><button type="submit" id="build">生成炼丹指令</button><button class="secondary" type="button" id="example">填入创作示例</button><button class="secondary" type="reset">清空</button></div></form>
 <p class="notice">本页负责组装原版技能与创作需求，不在 GitHub Pages 上运行大模型。生成指令后，可复制并打开 ChatGPT 进行 AI 创作；使用聊天服务需遵守其登录及额度规则。</p>
 <hr class="divider"><h2>03 交给 AI 创作</h2><label for="output">生成的完整指令（可编辑）</label><textarea id="output" placeholder="生成后在这里显示完整指令，包含原版技能与本次需求。"></textarea>
 <div class="actions"><button type="button" id="copy" disabled>复制完整指令</button><button type="button" id="chat" disabled>复制并打开 ChatGPT</button><button class="secondary" type="button" id="save" disabled>下载指令 TXT</button></div><p id="status" class="status" role="status" aria-live="polite"></p>
@@ -24,4 +24,4 @@
 <p class="muted" style="font-size:13px">本页不存储输入、不使用分析追踪、不接收 API 密钥。点击复制只写入设备剪贴板；需要手动在 ChatGPT 粘贴发送。涉及隐私或未公开信息，请先脱敏。</p></section></div>
 <noscript>此工作台需要浏览器启用 JavaScript 才能组装指令。</noscript>
 </main><footer><div class="wrap">原版技能与方法：柳爷（柳爷不迷糊） · <a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">原始项目</a> · <a href="LICENSE">CC BY-NC 4.0</a> · <a href="THIRD-PARTY-NOTICES.md">第三方声明</a><br>网页工作台为独立适配版本，非原作者官方产品。仅供非商业使用，保留全部原版署名与许可。</div></footer>
-<script type="module" src="./workbench.mjs?v=1.0.0"></script></body></html>
+<script type="module" src="./workbench.mjs?v=1.0.1"></script></body></html>
