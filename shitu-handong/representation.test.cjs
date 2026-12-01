@@ -31,6 +31,8 @@ test('central company keeps a local electoral registration without inferring a w
 });
 
 test('election tiers follow municipality, direct-administered county and prefecture rules', () => {
+  const provinceOffice = engine.places('山西', 2022).find(item => item.kind === '省级机关');
+  assert.deepEqual(keys(engine.npcAreas60(career('山西', provinceOffice.id, '中央企业'))), ['省:山西']);
   assert.deepEqual(keys(engine.npcAreas60(career('北京', '县:东城区'))), ['省:北京', '县:北京:东城区']);
   assert.deepEqual(keys(engine.npcAreas60(career('海南', '县:琼海市'))), ['省:海南', '县:海南:琼海市']);
   assert.deepEqual(keys(engine.npcAreas60(career('海南', '县:儋州市'))), ['省:海南', '市:海南:儋州市']);

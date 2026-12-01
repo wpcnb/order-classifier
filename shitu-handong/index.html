@@ -105,6 +105,7 @@ function npcProvinceArea(p){
 }
 function npcPlaceAreas(p,place){
   let areas=[npcProvinceArea(p)];
+  if(place.kind==="省级机关")return areas;
   let city=place.city,county=place.county,hasCounty=place.kind==="县区机关"&&county!=="儋州市";
   // 地区、盟、省直辖县级行政区及直辖市的市辖区没有额外的地市人大层。
   if(!metro.includes(p)&&city&&!city.startsWith("省直辖")&&/(市|自治州)$/.test(city)&&(!hasCounty||city!==county)){
