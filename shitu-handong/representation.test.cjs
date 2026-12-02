@@ -89,3 +89,93 @@ test('a county government chief can hold a representative mandate without a stan
   assert.ok(s.representatives.some(item => item.key === county.key));
   assert.ok(!s.npcOffices.some(item => item.key === county.key));
 });
+
+test('non-CCP candidates can hold civil appointments while party posts require party membership', () => {
+  const s = engine.fresh(77202, '山西', '任职资格', '县:洪洞县', '普通公务员', '男',
+    '真实履历参照', '地方主政', '党政机关', null, '未设定', '民盟');
+  s.party = '民盟';
+  s.age = 42;
+  const find = (region, level, title, unit) =>
+    engine.catalog(region, s.year, level, s.place).find(j => j.title === title && (!unit || j.unit === unit));
+  assert.equal(engine.qualifiedPost(s, find('山西', 4, '县长')), true);
+  assert.equal(engine.qualifiedPost(s, find('山西', 4, '县委副书记、县长')), false);
+  assert.equal(engine.qualifiedPost(s, find('山西', 4, '县委书记')), false);
+  assert.equal(engine.qualifiedPost(s, find('中央', 8, '部长', '教育部')), true);
+  assert.equal(engine.qualifiedPost(s, find('中央', 8, '党组书记、部长', '教育部')), false);
+  assert.equal(engine.qualifiedPost(s, find('中央', 9, '全国人大常委会副委员长')), true);
+  assert.equal(engine.qualifiedPost(s, find('中央', 9, '国家副主席')), false);
+  s.age = 45;
+  assert.equal(engine.qualifiedPost(s, find('中央', 9, '国家副主席')), true);
+  s.politicalRightsDeprived = true;
+  assert.equal(engine.qualifiedPost(s, find('中央', 9, '国家副主席')), false);
+});
+
+test('a single previous post can enter promotion review with the required rank tenure', () => {
+  const s = career('山西', '县:洪洞县');
+  engine.step(s);
+  const post = engine.catalog(s.home, 2040, 4, s.place).find(j => j.title === '县长');
+  Object.assign(s, {
+    year: 2040, age: 40, level: 4, peak: 4, grade: 8, post, rankPositions: [post.id],
+    rankYears: 2, postYears: 0, service: 18, grass: 0, merit: 88,
+    duty: 86, leadership: 86, integrity: 90, potential: 95, ability: 90
+  });
+  engine.step(s);
+  assert.equal(s.assessment.eligible, true);
+  assert.match(s.assessment.experienceNote, /同层次多岗位经历较少/);
+});
+
+test('county-level promotion still checks two years of actual grassroots work', () => {
+  const s = career('山西', '县:洪洞县');
+  const post = engine.catalog(s.home, 2030, 2, s.place).find(j => j.title === '镇长');
+  Object.assign(s, {
+    year: 2030, age: 30, level: 2, peak: 2, grade: 4, post, rankPositions: [post.id],
+    rankYears: 3, postYears: 1, service: 6, grass: 0, merit: 88,
+    duty: 86, leadership: 86, integrity: 90, potential: 95, ability: 90
+  });
+  const withoutExperience = structuredClone(s);
+  engine.step(withoutExperience);
+  assert.equal(withoutExperience.assessment.eligible, false);
+  assert.match(withoutExperience.assessment.reason, /基层工作经历不足/);
+  const external = engine.externalPost(s, '省属国企', 0);
+  s.history.push({state: {...s, history: []}, work: {post: external}, events: []});
+  engine.step(s);
+  assert.equal(s.assessment.eligible, true);
+});
+
+test('county and township transfers can use the ordinary age limit of 50', () => {
+  const s = career('山西', '县:洪洞县', '省属国企');
+  s.post = engine.externalPost(s, '省属国企', 2);
+  Object.assign(s, {age: 49, service: 25, postYears: 5, merit: 86, duty: 85, integrity: 90, risk: 0});
+  assert.equal(engine.transferCheck(s, 2), true);
+  s.age = 51;
+  assert.equal(engine.transferCheck(s, 2), false);
+});
+
+test('an over-age specialist can be reviewed for a relevant transfer with simulated approval', () => {
+  const s = career('山西', '县:洪洞县', '国有银行');
+  s.post = engine.externalPost(s, '国有银行', 3);
+  Object.assign(s, {
+    year: 2048, age: 53, birthYear: 1995, service: 27, postYears: 6, financialYears: 22,
+    merit: 96, duty: 96, integrity: 96, leadership: 95, ability: 95, risk: 0
+  });
+  assert.equal(engine.transferCheck(s, 4), true);
+  assert.equal(engine.transferCheck({...s, financialYears: 4}, 4), false);
+  assert.equal(engine.transferCheck({...s, disciplineUntil: s.year + 1}, 4), false);
+  let result;
+  for (let i = 0; i < 100; i++) {
+    const clone = structuredClone(s);
+    clone.r64 = String(i);
+    const annual = engine.step(clone);
+    const appointment = annual.events.find(e => e.transferAgeException);
+    if (appointment) {
+      result = appointment;
+      assert.deepEqual(Array.from(engine.verify(clone)), []);
+      assert.match(appointment.why, /报公务员主管部门批准调整年龄/);
+      assert.match(appointment.next.unit, /财政|发展和改革|国有资产/);
+      delete appointment.transferAgeException;
+      assert.ok(engine.verify(clone).includes('调任年龄'));
+      break;
+    }
+  }
+  assert.ok(result);
+});
