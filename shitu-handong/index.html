@@ -381,7 +381,7 @@ function transferFieldFits(s,j){
   if(s.post.sector==="军队") return j.l<=3||isLocalLead(j)||/应急|公安|政法|退役军人|国防动员|工业|科技|发展和改革|交通|水利/.test(j.unit);
   return true;
 }
-function militaryExitAge(post){return [50,52,55,56,58,60,60,60,60][Math.max(0,Math.min(8,post?.tier??0))]}
+function militaryExitAge(post){return [50,52,55,56,58,60,65,68,70][Math.max(0,Math.min(8,post?.tier??0))]}
 function externalRetireAge(s,post=s.post){return post?.sector==="军队"?militaryExitAge(post):statutoryRetire(s)}
 function transferAgeException(s,j){
   if(s.age>=externalRetireAge(s,s.post)||s.merit<84||s.leadership<78||s.integrity<75) return false;
