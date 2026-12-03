@@ -1221,7 +1221,7 @@ $("lab-start").onclick=()=>{
  function tick(){
   if(labCancel||i>=count){done();return}
   try{let seed=E.randomSeed(),q;
-   if(type==="random"){let p=E.provinces[i%E.provinces.length],sector=["党政机关",...E.sectors][Math.floor(i/31)%8];q=E.fresh(seed,p,"试验"+(i+1),null,E.paths[i%4],i%2?"女":"男","真实履历参照",E.careerRoutes[i%E.careerRoutes.length],sector)}
+   if(type==="random"){let p=E.provinces[i%E.provinces.length],sector=["党政机关",...E.sectors][Math.floor(i/31)%8],route=sector==="军队"?["军事指挥","军事政治工作","军事专业技术"][i%3]:E.careerRoutes[i%E.careerRoutes.length],militaryEntry=["军队院校毕业学员","普通高校应届毕业生","优秀现役士兵选拔","军队需要的专业技术人员"][i%4];q=E.fresh(seed,p,"试验"+(i+1),null,E.paths[i%4],i%2?"女":"男","真实履历参照",route,sector,null,"未设置","中共党员","无","open","open",null,sector==="军队"?route:"军事指挥",militaryEntry)}
    else if(type==="same"){q=E.sameStart19(original,seed,"试验"+(i+1))}
    else{q=E.forkCareer19(original,seed)}
    E.setSimulationProfile17(q,policy);let years=0;while(!labTerminal(q)&&years<110){E.step(q);years++}
