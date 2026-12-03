@@ -1,19 +1,12 @@
 // Run: node shitu-handong/tests/historical-start.cjs
-// Pending execution; no release approval.
+// Engine-only regression; not release approval.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
-// Extract only the engine declaration, excluding browser UI.
-const marker=script.indexOf('function fresh(seed=E.randomSeed()');
+// Extract the engine initializer at the explicit UI boundary.
+const marker=script.indexOf(';(function ui(E)');
 assert(marker>0,'UI boundary missing');
-const context=vm.createContext({});
-// Find the end of the engine initializer by trying statement boundaries.
-let E;
-for(let i=script.indexOf('return {fresh,step');i>=0&&i<marker;){
- i=script.indexOf(';',i+1);if(i<0||i>=marker)break;
- try{E=vm.runInContext(script.slice(0,i+1)+'\nE',context);break}catch(e){if(!(e.name==='SyntaxError'))throw e;}
-}
-assert(E,'engine not loaded');
+const E=vm.runInNewContext(script.slice(0,marker)+';E');
 let count=0;
 for(const year of [2022,2024,2026]){
  for(const sector of ['党政机关',...E.sectors]){
