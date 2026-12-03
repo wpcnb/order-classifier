@@ -434,9 +434,9 @@ if(decision==="留任"&&s.postYears>=3&&tier>=2&&s.age<53&&s.year-(s.lastTransfe
  const militarySeniorGate=tier===5
   ?s.service>=20&&(s.militaryLeadershipYears||0)>=4&&s.age<=62&&partyMember(s)&&partyYears>=8&&s.merit>=78&&s.leadership>=78&&s.integrity>=72&&s.honors.length>=1&&s.risk<15&&s.postYears>=3
   :tier===6
-   ?s.service>=23&&(s.militaryLeadershipYears||0)>=6&&s.age<=64&&partyMember(s)&&partyYears>=12&&s.merit>=83&&s.leadership>=83&&s.integrity>=78&&s.honors.length>=2&&s.risk<10&&s.postYears>=4
+   ?s.service>=23&&(s.militaryLeadershipYears||0)>=6&&s.age<=64&&partyMember(s)&&partyYears>=12&&s.merit>=83&&s.leadership>=83&&s.integrity>=78&&s.honors.length>=2&&s.risk<15&&s.postYears>=4
    :tier===7
-    ?s.service>=26&&(s.militaryLeadershipYears||0)>=8&&s.age<=68&&partyMember(s)&&partyYears>=16&&s.merit>=88&&s.leadership>=88&&s.integrity>=82&&s.honors.length>=3&&s.risk<7&&s.postYears>=4:false;
+    ?s.service>=26&&(s.militaryLeadershipYears||0)>=8&&s.age<=68&&partyMember(s)&&partyYears>=16&&s.merit>=88&&s.leadership>=88&&s.integrity>=82&&s.honors.length>=3&&s.risk<10&&s.postYears>=4:false;
  const standardGate=!military&&tier<5&&(!isSOE(old)||enterpriseGate(s,{...old,tier:tier+1}))&&s.postYears>=(old.sector==="公立医院"?[3,4,5,5,4][tier]:tier>=3?4:3)&&s.merit>=(old.sector==="公立医院"&&tier<3?54:61)&&s.year>=(s.disciplineUntil||0);
  const militaryRegularGate=military&&tier<5&&s.postYears>=(tier>=3?4:3)&&s.merit>=61&&s.year>=(s.disciplineUntil||0);
  const chance=military&&tier>=5?(tier===5?.06:tier===6?.025:.008):old.sector==="公立医院"&&tier<3?.62:tier<2?.36:tier<4?.24:.14;
