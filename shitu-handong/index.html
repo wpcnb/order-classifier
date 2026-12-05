@@ -1265,6 +1265,7 @@ $("region").innerHTML=[...E.allRegions,"中央"].map(p=>'<option>'+p+'</option>'
  card.querySelectorAll("[data-talk-choice]").forEach(b=>b.onclick=()=>advanceTalk1({id:offer.id,target:b.dataset.talkChoice==="stay"?"stay":offer.options[Number(b.dataset.talkChoice)].id}));
 }
 let talkReplay1=[],talkReplayState1=null;
+function resetTalkReplay1(){talkReplay1=[];talkReplayState1=null;$("talk-card").hidden=true;}
 function advanceTalk1(choice){
  const card=$("talk-card");if(talkReplayState1!==s){talkReplay1=[];talkReplayState1=s;}
  if(s.talkMode1){const r=E.talkNext1(s,choice?[...talkReplay1,choice]:talkReplay1);if(r.offer){talkReplay1=r.decisions;drawTalk1(r.offer);if(!choice)card.scrollIntoView?.({block:"nearest"});return;}s=r.state;}else E.step(s);
@@ -1276,8 +1277,8 @@ let labBusy=false,labCancel=false,labReport=null;
 const labTerminal=q=>["退休","刑满释放"].includes(q.status);
 const labClone=q=>JSON.parse(JSON.stringify(q));
 $("lab-open").onclick=()=>{$("lab17").hidden=!$("lab17").hidden;$("lab-profile").value=s.simulationProfile17||"现实"};
-$("lab-apply").onclick=()=>{E.setSimulationProfile17(s,$("lab-profile").value);save();render()};
-$("lab-runlife").onclick=()=>{if(labBusy||labTerminal(s)||!confirm("推进当前个人存档直至退休或刑满释放？"))return;E.setSimulationProfile17(s,$("lab-profile").value);for(let i=0;i<110&&!labTerminal(s);i++)E.step(s);view="home";save();render()};
+$("lab-apply").onclick=()=>{resetTalkReplay1();E.setSimulationProfile17(s,$("lab-profile").value);save();render()};
+$("lab-runlife").onclick=()=>{if(labBusy||labTerminal(s)||!confirm("推进当前个人存档直至退休或刑满释放？"))return;resetTalkReplay1();E.setSimulationProfile17(s,$("lab-profile").value);for(let i=0;i<110&&!labTerminal(s);i++)E.step(s);view="home";save();render()};
 $("lab-stop").onclick=()=>{labCancel=true};
 $("lab-start").onclick=()=>{
  if(labBusy)return;
