@@ -986,15 +986,16 @@ function talkCompare1(old,j,kind){
  return {label,base:base==null?"岗位规格单列，不从原级别反推":levels[base],level:j.sector?"按单位职程":levels[j.l],oldLevel:levels[old.l],offices,duties:talkDuties1(j),treatment:kind==="退出一线"?"本情景按原个人层次模拟；具体待遇另核，不等于专委会岗位本身的层次":"按正式任免另核，不因兼任或头衔自动保留"};
 }
 function talkNext1(s,choice){
- const stop={};let offer=null,accepted=null;const q=JSON.parse(JSON.stringify(s));
+ const stop={};let offer=null;const accepted=[],decisions=Array.isArray(choice)?choice:choice?[choice]:[];let cursor=0;const q=JSON.parse(JSON.stringify(s));
  try{step(q,(kind,old,posts,year)=>{
   const options=posts.map(j=>({id:j.id,unit:j.unit,title:j.title,...talkCompare1(old,j,kind)}));
   const id=JSON.stringify([year,kind,old.id,...options.map(x=>x.id)]);
-  if(!choice||choice.id!==id){offer={id,year,kind,from:old.unit+" "+old.title,oldLevel:levels[old.l],oldDuties:talkDuties1(old),options};throw stop;}
-  if(choice.target==="stay")return null;
-  const j=posts.find(p=>p.id===choice.target);if(!j)throw Error("岗位意愿已失效");accepted={kind:"组织谈话·接受意愿",why:"本人选择："+j.unit+" "+j.title+"；不等于正式任命",old:null,next:null};return j;
- });}catch(e){if(e!==stop)throw e;return {offer};}
- if(accepted)q.history.at(-1).events.unshift(accepted);
+  const selected=decisions[cursor++];
+  if(!selected||selected.id!==id){offer={id,year,kind,from:old.unit+" "+old.title,oldLevel:levels[old.l],oldDuties:talkDuties1(old),options};throw stop;}
+  if(selected.target==="stay")return null;
+  const j=posts.find(p=>p.id===selected.target);if(!j)throw Error("岗位意愿已失效");accepted.push({kind:"组织谈话·接受意愿",why:"本人选择："+j.unit+" "+j.title+"；不等于正式任命",old:null,next:null});return j;
+ });}catch(e){if(e!==stop)throw e;return {offer,decisions:decisions.slice(0,cursor-1)};}
+ if(accepted.length)q.history.at(-1).events.unshift(...accepted);
  return {state:q};
 }
 function step(s,talk=null){migrateService16(s);migrateCareerOrigin(s);setSimulationProfile17(s,s.simulationProfile17);s.model=20;s.assessment=null;s.gradeReview=null;if(localRanks[s.home])return localStep(s);if(s.sector||s.post?.sector)return externalStep(s);adoptNationalTerm(s);s.rankPositions=[...(s.rankPositions||[])];if(s.post&&!s.rankPositions.includes(s.post.id))s.rankPositions.push(s.post.id);s.training=[...(s.training||[])];s.honors=[...(s.honors||[])];s.exceptionYears=[...(s.exceptionYears||[])];s.potential=s.potential??s.ability;s.leadership=s.leadership??s.ability;s.entry=s.entry||"旧档公务员";s.sex=s.sex||"男";s.nationalExperience=s.nationalExperience||0;s.provinceExperience=s.provinceExperience||0;s.year++;if(s.year>(s.startYear??2022))s.age++;let events=[],work=null,decision="留任";function event(kind,why,old=null,next=null){events.push({kind,why,old,next})}function assign(j,kind,why){let old=s.post,oldGrade=s.grade,oldLevel=s.level;if(old&&old.p!==j.p){kind+=old.p==="中央"||j.p==="中央"?"·央地交流":"·跨省调任";why+="；模拟交流依据："+(s.exchangeAssignment55?.end>=s.year?s.exchangeAssignment55.type:old.p==="中央"||j.p==="中央"?"央地培养及队伍建设":"跨省领导干部交流及岗位专业匹配")}if(old&&old.p===j.p&&kind.startsWith("升迁")&&!grassrootsPost(old,s.year)&&grassrootsPost(j,s.year)){
@@ -1263,11 +1264,13 @@ $("region").innerHTML=[...E.allRegions,"中央"].map(p=>'<option>'+p+'</option>'
  card.innerHTML='<h2 id="talk-title">'+offer.year+' 年 · 组织谈话</h2><p>现职：'+esc(offer.from)+'（'+esc(offer.oldLevel)+'）</p><p>'+esc(offer.oldDuties)+'</p><p>征求你的任职意愿。接受后仍按适用程序结算。</p>'+offer.options.map((o,i)=>'<article class="talk-option"><h3>'+esc(o.unit)+' · '+esc(o.title)+'</h3><strong>'+esc(o.label)+'</strong><p>岗位基准：'+esc(o.base)+'<br>本人任职层次：'+esc(o.oldLevel)+' → '+esc(o.level)+'<br>另任／兼任：'+esc(o.offices.join("、")||"无另列职务")+'<br>实际权责：'+esc(o.duties)+'<br>待遇：'+esc(o.treatment)+'</p><button type="button" data-talk-choice="'+i+'">接受此去向</button></article>').join("")+'<p><button type="button" data-talk-choice="stay">暂不接受，优先留任</button></p>';
  card.querySelectorAll("[data-talk-choice]").forEach(b=>b.onclick=()=>advanceTalk1({id:offer.id,target:b.dataset.talkChoice==="stay"?"stay":offer.options[Number(b.dataset.talkChoice)].id}));
 }
+let talkReplay1=[],talkReplayState1=null;
 function advanceTalk1(choice){
- const card=$("talk-card");if(s.talkMode1){const r=E.talkNext1(s,choice);if(r.offer){drawTalk1(r.offer);if(!choice)card.scrollIntoView?.({block:"nearest"});return;}s=r.state;}else E.step(s);
- card.hidden=true;view="home";save();render();
+ const card=$("talk-card");if(talkReplayState1!==s||!choice){talkReplay1=[];talkReplayState1=s;}
+ if(s.talkMode1){const r=E.talkNext1(s,choice?[...talkReplay1,choice]:[]);if(r.offer){talkReplay1=r.decisions;drawTalk1(r.offer);if(!choice)card.scrollIntoView?.({block:"nearest"});return;}s=r.state;}else E.step(s);
+ talkReplay1=[];talkReplayState1=null;card.hidden=true;view="home";save();render();
 }
-$("talk-mode").onchange=()=>{s.talkMode1=$("talk-mode").checked;$("talk-card").hidden=true;save();};
+$("talk-mode").onchange=()=>{s.talkMode1=$("talk-mode").checked;talkReplay1=[];talkReplayState1=null;$("talk-card").hidden=true;save();};
 $("next").onclick=()=>advanceTalk1();
 let labBusy=false,labCancel=false,labReport=null;
 const labTerminal=q=>["退休","刑满释放"].includes(q.status);
