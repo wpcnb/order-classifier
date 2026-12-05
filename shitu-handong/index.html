@@ -1266,8 +1266,8 @@ $("region").innerHTML=[...E.allRegions,"中央"].map(p=>'<option>'+p+'</option>'
 }
 let talkReplay1=[],talkReplayState1=null;
 function advanceTalk1(choice){
- const card=$("talk-card");if(talkReplayState1!==s||!choice){talkReplay1=[];talkReplayState1=s;}
- if(s.talkMode1){const r=E.talkNext1(s,choice?[...talkReplay1,choice]:[]);if(r.offer){talkReplay1=r.decisions;drawTalk1(r.offer);if(!choice)card.scrollIntoView?.({block:"nearest"});return;}s=r.state;}else E.step(s);
+ const card=$("talk-card");if(talkReplayState1!==s){talkReplay1=[];talkReplayState1=s;}
+ if(s.talkMode1){const r=E.talkNext1(s,choice?[...talkReplay1,choice]:talkReplay1);if(r.offer){talkReplay1=r.decisions;drawTalk1(r.offer);if(!choice)card.scrollIntoView?.({block:"nearest"});return;}s=r.state;}else E.step(s);
  talkReplay1=[];talkReplayState1=null;card.hidden=true;view="home";save();render();
 }
 $("talk-mode").onchange=()=>{s.talkMode1=$("talk-mode").checked;talkReplay1=[];talkReplayState1=null;$("talk-card").hidden=true;save();};
