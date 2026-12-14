@@ -40,6 +40,10 @@ export function createMachineScene(T, mount, source, onFailure) {
   let studioLights,environmentTarget,quality="balanced";
   const balls = [];
   const outlets = [];
+  const airflowTrails = [];
+  const airflowParticles = [];
+  const fanAssemblies = [];
+  const outletGates = [];
   const model = new T.Group();
   scene.add(model);
 
@@ -140,6 +144,59 @@ export function createMachineScene(T, mount, source, onFailure) {
     plate("TOPAZE","#e8f6fc","#263d50",1.95,.32,0,3.76,1.02);
   }
 
+  function setupFan(index) {
+    const fan = new T.Group();
+    fan.position.set(CHAMBER_CENTERS[index],1.43,0);
+    model.add(fan);
+    cylinder(.105,.105,.075,trim,fan,0,0,0);
+    for(let blade=0;blade<5;blade++){
+      const vane=box(.085,.028,.34,steel,fan,0,.045,.20);
+      vane.rotation.y=blade*Math.PI*2/5;
+    }
+    ring(.43,.018,trim,model,CHAMBER_CENTERS[index],1.43,0);
+    fanAssemblies.push(fan);
+  }
+
+  function setupAirflow(index) {
+    const x=CHAMBER_CENTERS[index];
+    const trailMaterial=track(new T.MeshBasicMaterial({
+      color:0x8cecff,transparent:true,opacity:.19,depthWrite:false,
+      blending:T.AdditiveBlending
+    }));
+    const particleMaterial=material({
+      color:0x9cecff,emissive:0x287fa8,emissiveIntensity:.9,
+      roughness:.25,metalness:.05
+    });
+    const particleGeometry=track(new T.SphereGeometry(.026,8,6));
+    for(let strand=0;strand<3;strand++){
+      const points=[];
+      for(let step=0;step<=64;step++){
+        const t=step/64;
+        const angle=t*Math.PI*3.4+strand*Math.PI*2/3;
+        const radius=.40+.08*Math.sin(Math.PI*t);
+        points.push(new T.Vector3(
+          x+radius*Math.cos(angle),
+          1.64+t*1.02,
+          radius*Math.sin(angle)
+        ));
+      }
+      const curve=new T.CatmullRomCurve3(points,false,"centripetal");
+      const trail=mesh(track(new T.TubeGeometry(curve,72,.008,5,false)),
+        trailMaterial,model);
+      trail.visible=false;
+      airflowTrails.push(trail);
+      for(let particle=0;particle<4;particle++){
+        const bead=mesh(particleGeometry,particleMaterial,model);
+        bead.visible=false;
+        airflowParticles.push({
+          mesh:bead,curve,
+          offset:particle/4+strand*.13+index*.07,
+          speed:1.05+strand*.08+index*.025
+        });
+      }
+    }
+  }
+
   function setupChamber(index) {
     const x=CHAMBER_CENTERS[index];
     cylinder(.77,.88,.18,steel,model,x,1.31,0);
@@ -163,6 +220,10 @@ export function createMachineScene(T, mount, source, onFailure) {
     outlet.position.set(x,3.38,0);
     outlet.visible=false;
     outlets.push(outlet);
+    const gate=ring(.30,.042,trim,model,x,3.08,0);
+    outletGates.push(gate);
+    setupFan(index);
+    setupAirflow(index);
     plate(String(index+1),"#eaf4fa","#254155",.48,.24,x,1.38,.81);
   }
 
@@ -230,8 +291,27 @@ export function createMachineScene(T, mount, source, onFailure) {
       return null;
     }
   }
+  function updateAirflow(active,elapsed) {
+    mount.dataset.airflowActive=String(active);
+    for(const trail of airflowTrails)trail.visible=active;
+    for(const particle of airflowParticles){
+      particle.mesh.visible=active;
+      if(!active)continue;
+      const progress=((elapsed/1900)*particle.speed+particle.offset)%1;
+      particle.mesh.position.copy(particle.curve.getPointAt(progress));
+      const pulse=.68+.32*Math.sin(progress*Math.PI*2);
+      particle.mesh.scale.setScalar(pulse);
+    }
+    fanAssemblies.forEach((fan,index)=>{
+      fan.rotation.y=active?elapsed/1000*(10.5+index*.7):0;
+    });
+  }
+
   function sync() {
     const poses=physicalState();
+    const phase=source.dataset.visualPhase;
+    const active=!reduceMotion.matches&&(phase==="mixing"||phase==="paused");
+    const elapsed=Math.max(0,Number(source.dataset.visualElapsed)||0);
     const chambers=source.querySelectorAll(".glass");
     const necks=source.querySelectorAll(".neck");
     for(let index=0;index<3;index++){
@@ -244,7 +324,14 @@ export function createMachineScene(T, mount, source, onFailure) {
         const pose=revealed===null?poses?.[index]?.[digit]:null;
         ball.position.set(...(pose?pose.p:mapBall(index,digit,node.style.left,node.style.top)));
         if(pose)ball.children[0].quaternion.set(...pose.q);
-        else ball.children[0].quaternion.identity();
+        else if(active){
+          const t=elapsed/1000;
+          ball.children[0].rotation.set(
+            t*(1.7+digit*.09),
+            t*(2.1+index*.24),
+            t*(1.1+digit*.035)
+          );
+        }else ball.children[0].quaternion.identity();
         if(ball.visible)updateLabels(ball);
       }
       const digit=outletDigit(necks[index].textContent);
@@ -255,7 +342,9 @@ export function createMachineScene(T, mount, source, onFailure) {
         outlet.children[1].material.map=balls[index][digit].children[1].material.map;
         updateLabels(outlet);
       }
+      outletGates[index].position.y=digit===null?3.08:3.52;
     }
+    updateAirflow(active,elapsed);
   }
 
   function schedule() {
@@ -315,6 +404,8 @@ export function createMachineScene(T, mount, source, onFailure) {
     renderer.toneMappingExposure=1.05;
     setupStage();
     for(let index=0;index<3;index++)setupChamber(index);
+    mount.dataset.airflowTrails=String(airflowTrails.length);
+    mount.dataset.airflowParticles=String(airflowParticles.length);
     setupLights();
     setQuality("balanced");
     mount.replaceChildren(canvas);
