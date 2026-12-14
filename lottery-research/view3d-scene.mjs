@@ -153,7 +153,8 @@ export function createMachineScene(T, mount, source, onFailure) {
       const vane=box(.085,.028,.34,steel,fan,0,.045,.20);
       vane.rotation.y=blade*Math.PI*2/5;
     }
-    ring(.43,.018,trim,model,CHAMBER_CENTERS[index],1.43,0);
+    const guard=ring(.43,.018,trim,model,CHAMBER_CENTERS[index],1.43,0);
+    guard.rotation.x=Math.PI/2;
     fanAssemblies.push(fan);
   }
 
@@ -221,6 +222,7 @@ export function createMachineScene(T, mount, source, onFailure) {
     outlet.visible=false;
     outlets.push(outlet);
     const gate=ring(.30,.042,trim,model,x,3.08,0);
+    gate.rotation.x=Math.PI/2;
     outletGates.push(gate);
     setupFan(index);
     setupAirflow(index);
