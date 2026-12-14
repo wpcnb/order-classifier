@@ -14,7 +14,7 @@ def check(base, library):
             executable_path=which("chromium") or which("google-chrome"),
             args=["--enable-webgl", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
         )
-        page = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
+        page = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="no-preference")
         page.route(PREFIX+"**", lambda route: route.abort())
         page.goto(base.rstrip("/")+"/")
         page.locator("#view3d-toggle").click()
@@ -38,6 +38,8 @@ def check(base, library):
         page.locator("#view3d-toggle").click()
         page.wait_for_function("document.querySelector('#view3d-toggle').getAttribute('aria-pressed') === 'true'",timeout=25000)
         assert page.locator("#view3d-canvas canvas").count()==1
+        assert page.locator("#view3d-canvas").get_attribute("data-airflow-trails")=="9"
+        assert page.locator("#view3d-canvas").get_attribute("data-airflow-particles")=="36"
         assert page.locator(".machine .studio").is_hidden()
         page.locator('[data-camera="left"]').click()
         assert page.locator('[data-camera="left"]').get_attribute("aria-pressed")=="true"
@@ -56,7 +58,10 @@ def check(base, library):
         assert page.locator("#view3d-canvas").get_attribute("data-studio-lighting")=="neutral"
         assert page.locator("#history li").all_text_contents()==saved
         page.locator("#draw").click()
+        page.wait_for_function("document.querySelector('#view3d-canvas').dataset.airflowActive === 'true'")
+        assert page.locator("#view3d-canvas").get_attribute("data-airflow-active")=="true"
         page.wait_for_function("document.querySelectorAll('#history li').length === 2")
+        page.wait_for_function("document.querySelector('#view3d-canvas').dataset.airflowActive === 'false'")
         assert page.locator("#view3d-canvas canvas").count()==1
         page.locator("#view3d-toggle").click()
         assert page.locator("#view3d-stage").is_hidden()

@@ -1,4 +1,4 @@
-import {createMachineScene} from "./view3d-scene.mjs?v=pi-motion";
+import {createMachineScene} from "./view3d-scene.mjs?v=20261214-airflow1";
 import {loadRapier} from "./rapier-loader.mjs";
 
 // Fixed release, loaded only when a person chooses the optional view.
